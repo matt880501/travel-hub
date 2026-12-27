@@ -23,7 +23,7 @@ const route = [
 
 const stats = [
   { label: "Total Distance", value: "60.7", unit: "km" },
-  { label: "Elevation Gain", value: "2,668", unit: "m" },
+  { label: "Elevation Gain", value: "2,688", unit: "m" },
   { label: "Moving Time", value: "約 17", unit: "hr" },
 ];
 
