@@ -1,7 +1,8 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import { shareOrCopyLink } from "../../shareCard";
+import { buildPhotoGridShareCard, shareOrCopyLink } from "../../shareCard";
+import { HERO_URL } from "./hero";
 
 type Category = "food" | "transit" | "flight" | "stay" | "sight" | "shop" | "onsen" | "cafe";
 type Item = { time: string; text: string; note?: string; mapUrl?: string; cat?: Category; };
@@ -432,8 +433,6 @@ function Countdown({ targetDate }: { targetDate: Date }) {
   );
 }
 
-const HERO_URL = "https://res.cloudinary.com/dydhvvubl/image/upload/f_auto,q_auto/v1791709186/CA1_eirl9m.jpg";
-
 export default function Canada() {
   const [isMobile, setIsMobile] = useState(false);
   const [isTouch, setIsTouch] = useState(false);
@@ -461,12 +460,20 @@ export default function Canada() {
   }, []);
 
   async function handleShare() {
+    const blob = await buildPhotoGridShareCard(GALLERY_ROWS.flat().map(photo => photo.url), {
+      kicker: "TRAVEL ARCHIVE",
+      title: "Canada",
+      subtitle: "Banff · Jasper · Lake Louise",
+      backdropColor: BG,
+      footerTop: "Autumn 2026",
+      footerBottom: "10 Days",
+    });
     await shareOrCopyLink({
       title: "Canada — Matt Travels",
       text: "Autumn 2026, Sep 17–29",
       url: window.location.href,
-      fileBlob: null,
-      filename: "canada.jpg",
+      fileBlob: blob,
+      filename: "canada-story.png",
       fallbackImgUrl: HERO_URL,
       onFallbackMessage: msg => { setShareMsg(msg); setTimeout(() => setShareMsg(null), 2000); },
     });

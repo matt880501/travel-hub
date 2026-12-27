@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HERO_URL } from "./hero";
 
 export const metadata: Metadata = {
   title: "Canada — Matt Travels",
@@ -8,9 +9,7 @@ export const metadata: Metadata = {
     description: "Autumn 2026 — Rocky Mountains · Banff · Jasper，10天加拿大初秋之旅。",
     images: [
       {
-        url: "https://res.cloudinary.com/dydhvvubl/image/upload/f_auto,q_auto/v1778680358/CA1_c2rier.jpg",
-        width: 1200,
-        height: 630,
+        url: HERO_URL,
         alt: "Canadian Rockies",
       },
     ],
@@ -20,7 +19,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Canada",
     description: "Autumn 2026 — 10天加拿大 Rocky Mountains。",
-    images: ["https://res.cloudinary.com/dydhvvubl/image/upload/f_auto,q_auto/v1778680358/CA1_c2rier.jpg"],
+    images: [HERO_URL],
   },
 };
 
