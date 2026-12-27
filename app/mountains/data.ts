@@ -1,3 +1,5 @@
+import { HERO as DABA_HERO } from "./dabajianshan/photos";
+
 export type Expedition = {
   label: string;
   sub: string;
@@ -12,6 +14,7 @@ const HERO_IMG  = "https://res.cloudinary.com/dydhvvubl/image/upload/v1783693006
 const STRIP_IMG = "https://res.cloudinary.com/dydhvvubl/image/upload/f_auto,q_auto/v1783683328/%E5%98%89%E6%98%8E%E6%B9%961_bkpcs0.jpg";
 
 export const EXPEDITIONS: Expedition[] = [
+  { label: "大霸尖、小霸尖、伊澤山、加利山", sub: "", year: "2026", date: "2026.12", img: DABA_HERO.url, pos: "center 36%", slug: "dabajianshan" },
   { label: "武陵四秀",  sub: "Wuling Four Peaks", year: "2025", date: "2025.12", img: HERO_IMG,  pos: "center 20%" },
   { label: "嘉明湖、向陽山、三叉山", sub: "Jiaming Lake · Xiangyang · Sancha", year: "2023", date: "2023.6", img: STRIP_IMG, pos: "center 60%", slug: "jiaming-lake" },
   { label: "郡大山",    sub: "Jundashan Peak",    year: "2021", date: "2021.8",  img: HERO_IMG,  pos: "center 70%" },
@@ -30,4 +33,4 @@ export const BY_YEAR = Object.entries(
   }, {})
 ).sort(([a], [b]) => Number(b) - Number(a));
 
-export const TOTAL = 18;
+export const TOTAL = 22;

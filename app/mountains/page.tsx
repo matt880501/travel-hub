@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { buildPhotoGridShareCard, shareOrCopyLink } from "../shareCard";
 import { TOTAL } from "./data";
+import { HERO as DABA_HERO, SILHOUETTE as DABA_SILHOUETTE } from "./dabajianshan/photos";
 
 const HERO_IMG  = "https://res.cloudinary.com/dydhvvubl/image/upload/f_auto,q_auto/v1783693006/%E6%9C%88%E4%BA%AE%E7%9A%84%E9%8F%A1%E5%AD%90_dictfi.jpg";
 
@@ -19,6 +20,8 @@ const MOUNTAIN_PHOTOS: { url: string; caption: string }[] = [
   { url: "https://res.cloudinary.com/dydhvvubl/image/upload/f_auto,q_auto/v1783693001/%E5%98%89%E6%98%8E%E6%B9%96%E7%95%94_wlkcv1.jpg", caption: "嘉明湖畔" },
   { url: "https://res.cloudinary.com/dydhvvubl/image/upload/f_auto,q_auto/v1783693000/%E5%90%88%E6%AD%A1%E8%A5%BF%E5%B3%B0%E6%97%A5%E8%90%BD_y0udsk.jpg", caption: "合歡西日落" },
   { url: "https://res.cloudinary.com/dydhvvubl/image/upload/f_auto,q_auto/v1783693000/%E5%98%89%E6%98%8E%E6%B9%96%E5%A4%A7%E6%99%AF_bu9ntf.jpg", caption: "嘉明湖全景" },
+  DABA_HERO,
+  DABA_SILHOUETTE,
 ];
 
 function pickRandom<T>(arr: T[], n: number): T[] {
