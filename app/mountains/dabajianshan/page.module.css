@@ -92,6 +92,18 @@
   font-size: 12px;
 }
 
+.introduction {
+  max-width: 680px;
+  margin: 32px 0 0;
+  padding-left: 17px;
+  border-left: 1px solid #c4a88288;
+  color: #eee5d8;
+  font: 400 clamp(17px, 2vw, 22px)/1.8 Georgia, "Songti TC", serif;
+}
+
+.introduction p { margin: 0; }
+.introduction p + p { margin-top: .35em; }
+
 .summary {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(200px, 27%);
@@ -214,6 +226,7 @@
   .heroStats svg { width: 12px; height: 12px; }
   .heroStats dt { font-size: 8px; }
   .heroStats dd { font-size: 12px; }
+  .introduction { margin-top: 24px; padding-left: 13px; }
   .share { top: 10px; right: 10px; }
   .summary { grid-template-columns: 1fr; margin: 26px 0 30px; }
   .stats { padding: 15px 13px; }

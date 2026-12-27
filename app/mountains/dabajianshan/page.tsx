@@ -58,6 +58,11 @@ export default function DabajianshanPage() {
         <ShareButton />
       </header>
 
+      <div className={styles.introduction}>
+        <p>花了 10 小時攻頂，在山頂待了半小時，再用好幾年的時間來回憶。</p>
+        <p>大霸正是這樣的山，遠比我想像中更孤傲更壯闊。</p>
+      </div>
+
       <div className={styles.summary}>
         <section aria-labelledby="daba-route">
           <h2 id="daba-route" className={styles.label}>Route / Itinerary</h2>
