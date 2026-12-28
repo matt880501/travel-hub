@@ -203,7 +203,7 @@ function Countdown({ targetDate, compact = false }: { targetDate: Date; compact?
     <div style={{ display: "flex", gap: compact ? 4 : 8, background: "rgba(15,15,15,0.7)", backdropFilter: "blur(20px)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: compact ? 12 : 16, padding: compact ? "10px 14px" : "18px 24px" }}>
       {([["days", time.days], ["hrs", time.hrs], ["min", time.min]] as [string, number][]).map(([label, val]) => (
         <div key={label} style={{ textAlign: "center", minWidth: compact ? 34 : 52 }}>
-          <div style={{ fontSize: compact ? 22 : 36, fontWeight: 300, color: "#f0ece4", lineHeight: 1, letterSpacing: "-0.02em", fontFamily: "Georgia, serif" }}>
+          <div style={{ fontSize: compact ? 22 : 36, fontWeight: 300, color: "#f0ece4", lineHeight: 1, letterSpacing: "-0.02em", fontFamily: "var(--font-editorial)" }}>
             {String(val).padStart(2, "0")}
           </div>
           <div style={{ fontSize: compact ? 8 : 10, color: "#666", letterSpacing: "0.15em", marginTop: compact ? 3 : 5, textTransform: "uppercase" }}>{label}</div>
@@ -251,7 +251,7 @@ export default function Home() {
   const heroCountdown = upcomingTrip ? new Date(upcomingTrip.startDate) : new Date("2026-07-23");
 
   return (
-    <div style={{ display: "flex", minHeight: "100vh", background: "#161616", fontFamily: "SF Pro Display, -apple-system, sans-serif", color: "#e8e4dc" }}>
+    <div style={{ display: "flex", minHeight: "100vh", background: "#161616", color: "#e8e4dc" }}>
 
       {/* Mobile top bar */}
       {isMobile && (
@@ -348,7 +348,7 @@ export default function Home() {
         <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.95)", zIndex: 1000, display: "flex", flexDirection: "column", backdropFilter: "blur(8px)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: isMobile ? "20px 16px 12px" : "28px 36px 16px" }}>
             <div>
-              <div style={{ fontSize: 18, fontWeight: 500, color: "#f0ece4", fontFamily: "Georgia, serif" }}>Where I've Been</div>
+              <div style={{ fontSize: 18, fontWeight: 500, color: "#f0ece4", fontFamily: "var(--font-editorial)" }}>Where I've Been</div>
               <div style={{ fontSize: 11, color: "#555", letterSpacing: "0.15em", marginTop: 4 }}>CLICK A COUNTRY TO EXPLORE</div>
             </div>
             <button onClick={() => setShowMap(false)} style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "50%", width: 36, height: 36, cursor: "pointer", color: "#aaa", fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
@@ -405,7 +405,7 @@ export default function Home() {
           onClick={() => setShowMemories(false)}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: isMobile ? "20px 16px 16px" : "28px 36px 20px" }} onClick={e => e.stopPropagation()}>
             <div>
-              <div style={{ fontSize: 18, fontWeight: 500, color: "#f0ece4", fontFamily: "Georgia, serif" }}>All Memories</div>
+              <div style={{ fontSize: 18, fontWeight: 500, color: "#f0ece4", fontFamily: "var(--font-editorial)" }}>All Memories</div>
               <div style={{ fontSize: 11, color: "#555", letterSpacing: "0.15em", marginTop: 4 }}>{MEMORIES.length} PHOTOS</div>
             </div>
             <button onClick={() => setShowMemories(false)} style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "50%", width: 36, height: 36, cursor: "pointer", color: "#aaa", fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
@@ -524,7 +524,7 @@ export default function Home() {
           <div style={{ position: "absolute", bottom: isMobile ? 28 : 36, left: isMobile ? 20 : 36, right: isMobile ? 20 : 36, zIndex: 2, display: "flex", flexDirection: isMobile ? "column" : "row", alignItems: isMobile ? "flex-start" : "flex-end", justifyContent: "space-between", gap: isMobile ? 16 : 0 }}>
             <div>
               <div style={{ fontSize: 11, color: "#c4a882", letterSpacing: "0.25em", marginBottom: 10, fontWeight: 500 }}>{activeTrip?.id && activeTrip.id === upcomingTrip?.id ? "NEXT TRIP" : "LAST TRIP"}</div>
-              <div style={{ fontSize: isMobile ? 36 : 44, fontWeight: 400, color: "#f0ece4", lineHeight: 1.1, letterSpacing: "-0.01em", fontFamily: "Georgia, serif" }}>
+              <div style={{ fontSize: isMobile ? 36 : 44, fontWeight: 400, color: "#f0ece4", lineHeight: 1.1, letterSpacing: "-0.01em", fontFamily: "var(--font-editorial)" }}>
                 {heroTitle.includes("&") ? (<>{heroTitle.split("&")[0].trim()}<br />&amp; {heroTitle.split("&")[1].trim()}</>) : heroTitle}
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 12 }}>
@@ -548,7 +548,7 @@ export default function Home() {
             <div key={label} style={{ background: "#1c1c1c", borderRadius: 12, padding: "16px 18px", border: "1px solid rgba(255,255,255,0.06)", display: "flex", alignItems: "center", gap: 14 }}>
               <span>{icon}</span>
               <div>
-                <div style={{ fontSize: 22, fontWeight: 500, color: "#f0ece4", fontFamily: "Georgia, serif" }}>{val}</div>
+                <div style={{ fontSize: 22, fontWeight: 500, color: "#f0ece4", fontFamily: "var(--font-editorial)" }}>{val}</div>
                 <div style={{ fontSize: 11, color: "#555", marginTop: 1, letterSpacing: "0.05em" }}>{label}</div>
               </div>
             </div>
@@ -560,7 +560,7 @@ export default function Home() {
 
           {/* Map */}
           <div style={{ background: "#1c1c1c", borderRadius: 16, border: "1px solid rgba(255,255,255,0.06)", padding: "16px 16px 0", overflow: "hidden", display: "flex", flexDirection: "column", height: isMobile ? 240 : 390 }}>
-            <div style={{ fontSize: 11, color: "#c4a882", letterSpacing: "0.18em", fontWeight: 600, marginBottom: 4 }}>WHERE I&apos;VE BEEN</div>
+            <div className="text-label" style={{ color: "#c4a882", marginBottom: 4 }}>WHERE I&apos;VE BEEN</div>
             <div style={{ flex: 1, minHeight: 0 }}>
               <AmMap onHover={(name, x, y) => { setHoveredCountry(name); if (x && y) setTooltipPos({ x, y }); }} />
             </div>
@@ -575,7 +575,7 @@ export default function Home() {
           {/* Memories */}
           <div style={{ background: "#1c1c1c", borderRadius: 16, border: "1px solid rgba(255,255,255,0.06)", padding: "16px", display: "flex", flexDirection: "column", overflow: "hidden" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-              <div style={{ fontSize: 11, color: "#c4a882", letterSpacing: "0.18em", fontWeight: 600 }}>RECENT MEMORIES</div>
+              <div className="text-label" style={{ color: "#c4a882" }}>RECENT MEMORIES</div>
               <span style={{ fontSize: 11, color: "#c4a882", cursor: "pointer" }} onClick={() => setShowMemories(true)}>View all →</span>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gridTemplateRows: "160px 160px", gap: 6 }}>
@@ -590,9 +590,9 @@ export default function Home() {
 
         {/* ── QUOTE ── */}
         <div style={{ margin: isMobile ? "0 16px 16px" : "0 20px 20px", background: "#1c1c1c", borderRadius: 16, border: "1px solid rgba(255,255,255,0.06)", padding: isMobile ? "20px 24px" : "24px 32px", backgroundImage: "linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url(https://res.cloudinary.com/dydhvvubl/image/upload/f_auto,q_auto/v1778591728/Quote_xmqyit.jpg)", backgroundSize: "cover", backgroundPosition: "center 65%", display: "flex", alignItems: "center", gap: 20 }}>
-          <span style={{ fontSize: 48, color: "#c4a882", opacity: 0.3, fontFamily: "Georgia, serif", lineHeight: 1, marginTop: -8 }}>&ldquo;</span>
+          <span style={{ fontSize: 48, color: "#c4a882", opacity: 0.3, fontFamily: "var(--font-editorial)", lineHeight: 1, marginTop: -8 }}>&ldquo;</span>
           <div>
-            <div style={{ fontSize: 15, color: "#c4a882", fontStyle: "italic", fontFamily: "Georgia, serif" }}>For the moments that stayed.</div>
+            <div style={{ fontSize: 15, color: "#c4a882", fontStyle: "italic", fontFamily: "var(--font-editorial)" }}>For the moments that stayed.</div>
           </div>
         </div>
 

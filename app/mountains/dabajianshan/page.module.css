@@ -49,7 +49,7 @@
 
 .heading h1 {
   margin: 0;
-  font: 400 clamp(24px, 3.3vw, 44px)/1.1 Georgia, "Songti TC", serif;
+  font: 400 clamp(24px, 3.3vw, 44px)/1.1 var(--font-editorial);
   letter-spacing: .06em;
 }
 
@@ -57,7 +57,7 @@
 .heroStats > div { position: relative; display: flex; flex-direction: column-reverse; padding-left: 21px; }
 .heroStats svg { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: #c4a882; }
 .heroStats dt { margin-top: 2px; color: #d5cdc1; font-size: 10px; letter-spacing: .08em; }
-.heroStats dd { margin: 0; font: 600 clamp(14px, 1.4vw, 16px)/1.15 Georgia, serif; white-space: nowrap; }
+.heroStats dd { margin: 0; font: 600 clamp(14px, 1.4vw, 16px)/1.15 var(--font-editorial); white-space: nowrap; }
 
 .share {
   position: absolute;
@@ -98,7 +98,6 @@
   padding-left: 17px;
   border-left: 1px solid #c4a88288;
   color: #eee5d8;
-  font: 400 clamp(17px, 2vw, 22px)/1.8 Georgia, "Songti TC", serif;
 }
 
 .introduction p { margin: 0; }
@@ -115,10 +114,6 @@
 .label {
   margin: 0 0 15px;
   color: #c4a882;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .18em;
-  text-transform: uppercase;
 }
 
 .timeline, .stops { margin: 0; padding: 0; list-style: none; }
@@ -154,7 +149,7 @@
 }
 
 .stops { display: flex; flex-wrap: wrap; gap: 4px 0; }
-.stops li { color: #ddd5c9; font-size: 14px; line-height: 1.65; }
+.stops li { color: #ddd5c9; }
 .stops li:not(:last-child)::after { margin: 0 .55em; color: #aa9579; content: "→"; }
 
 .stats {
@@ -167,7 +162,7 @@
 .stats dl { display: grid; gap: 12px; margin: 0; }
 .stats dl > div + div { border-top: 1px solid #ffffff12; padding-top: 10px; }
 .stats dt { color: #b0a69a; font-size: 11px; }
-.stats dd { margin: 4px 0 0; font: 24px/1.15 Georgia, "Songti TC", serif; color: #f0ece4; }
+.stats dd { margin: 4px 0 0; font: 24px/1.15 var(--font-editorial); color: #f0ece4; }
 .stats small { color: #c4a882; font-size: 12px; line-height: 1.3; }
 
 .gallery {
@@ -211,8 +206,8 @@
   .gallery figure:has(.overlay):hover img { transform: scale(1.04); }
 }
 
-.caption { color: #fff9f0; font: italic 14px/1.45 Georgia, "Songti TC", serif; white-space: pre-wrap; }
-.location { color: #ffffffa6; font-size: 10px; letter-spacing: .12em; }
+.caption { color: #fff9f0; white-space: pre-wrap; }
+.location { color: #ffffffa6; }
 
 @media (prefers-reduced-motion: reduce) {
   .gallery img, .overlay { transition: none; }
@@ -236,6 +231,4 @@
   .stats dd { font-size: clamp(16px, 5vw, 22px); white-space: nowrap; }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 8px; }
   .overlay { padding: 8px 10px; }
-  .caption { font-size: 12px; }
-  .location { font-size: 9px; }
 }

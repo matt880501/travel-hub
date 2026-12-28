@@ -52,7 +52,7 @@ function GalleryPhotoCard({ photo, isMobile, isTouch }: { photo: { url: string; 
             transition={{ duration: 0.3 }}
             style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(0,0,0,0.78) 0%, transparent 45%)", display: "flex", alignItems: "flex-end", justifyContent: "flex-end", padding: isMobile ? 10 : 14 }}
           >
-            <div style={{ fontSize: isMobile ? 10 : 12, color: "#f0ece4", fontFamily: "Georgia, serif", fontStyle: "italic", lineHeight: 1.3, textAlign: "right" }}>{photo.caption}</div>
+            <div className="text-caption" style={{ color: "#f0ece4", textAlign: "right" }}>{photo.caption}</div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -122,8 +122,8 @@ export default function MountainsPage() {
           </svg>
         </button>
         <div style={{ position: "absolute", bottom: isMobile ? 24 : 32, left: isMobile ? 20 : 32, zIndex: 2 }}>
-          <div style={{ fontSize: 11, color: "#c4a882", letterSpacing: "0.25em", marginBottom: 10, fontWeight: 500 }}>MOUNTAIN ARCHIVE</div>
-          <div style={{ fontSize: isMobile ? 32 : 46, fontWeight: 400, color: "#f0ece4", lineHeight: 1.05, letterSpacing: "-0.01em", fontFamily: "Georgia, serif" }}>
+          <div className="text-label" style={{ color: "#c4a882", marginBottom: 10, fontWeight: 500 }}>MOUNTAIN ARCHIVE</div>
+          <div style={{ fontSize: isMobile ? 32 : 46, fontWeight: 400, color: "#f0ece4", lineHeight: 1.05, letterSpacing: "-0.01em", fontFamily: "var(--font-editorial)" }}>
             百岳
           </div>
         </div>
@@ -139,7 +139,7 @@ export default function MountainsPage() {
           <div key={label} style={{ background: "#1c1c1c", borderRadius: 12, padding: isMobile ? "10px 8px" : "16px 18px", border: "1px solid rgba(255,255,255,0.06)", display: "flex", alignItems: "center", gap: isMobile ? 6 : 14 }}>
             <span style={{ flexShrink: 0 }}>{icon}</span>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontSize: isMobile ? 14 : 22, fontWeight: 500, color: "#f0ece4", fontFamily: "Georgia, serif", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{val}</div>
+              <div style={{ fontSize: isMobile ? 14 : 22, fontWeight: 500, color: "#f0ece4", fontFamily: "var(--font-editorial)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{val}</div>
               <div style={{ fontSize: isMobile ? 8.5 : 11, color: "#555", marginTop: 1, letterSpacing: "0.05em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{label}</div>
             </div>
           </div>
@@ -148,7 +148,7 @@ export default function MountainsPage() {
 
       {/* Gallery */}
       <div style={{ padding: isMobile ? "8px 16px 24px" : "12px 20px 24px" }}>
-        <div style={{ fontSize: 11, color: "#c4a882", letterSpacing: "0.18em", fontWeight: 600, marginBottom: 12 }}>GALLERY</div>
+        <div className="text-label" style={{ color: "#c4a882", marginBottom: 12 }}>GALLERY</div>
         <div style={{ columns: isMobile ? 2 : 3, gap: isMobile ? 8 : 10 }}>
           {galleryPhotos.map((p, i) => (
             <GalleryPhotoCard key={i} photo={p} isMobile={isMobile} isTouch={isTouch} />

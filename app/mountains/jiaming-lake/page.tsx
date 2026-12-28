@@ -51,7 +51,7 @@ function GalleryPhoto({ photo, isMobile, isTouch }: { photo: { url: string; capt
             transition={{ duration: 0.3 }}
             style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(0,0,0,0.78) 0%, transparent 45%)", display: "flex", alignItems: "flex-end", padding: isMobile ? 10 : 14 }}
           >
-            <div style={{ fontSize: isMobile ? 10 : 12, color: "#f0ece4", fontFamily: "Georgia, serif", fontStyle: "italic" }}>{photo.caption}</div>
+            <div className="text-caption" style={{ color: "#f0ece4", fontStyle: "italic" }}>{photo.caption}</div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -89,7 +89,7 @@ export default function JiamingLakePage() {
     });
   }
 
-  const sectionLabel: React.CSSProperties = { fontSize: 11, color: "#c4a882", letterSpacing: "0.18em", fontWeight: 600, marginBottom: 14 };
+  const sectionLabel: React.CSSProperties = { color: "#c4a882", marginBottom: 14 };
 
   return (
     <div style={{ maxWidth: 1100, margin: "0 auto", padding: isMobile ? "0 16px" : "0 20px", width: "100%" }}>
@@ -120,14 +120,14 @@ export default function JiamingLakePage() {
           </svg>
         </button>
         <div style={{ position: "absolute", bottom: isMobile ? 14 : 26, right: isMobile ? 14 : 28, textAlign: "right" }}>
-          <div style={{ fontSize: isMobile ? 20 : 44, fontWeight: 400, color: "#f0ece4", lineHeight: 1.05, fontFamily: "Georgia, serif", textShadow: "0 2px 8px rgba(0,0,0,0.5)" }}>嘉明湖</div>
+          <div style={{ fontSize: isMobile ? 20 : 44, fontWeight: 400, color: "#f0ece4", lineHeight: 1.05, fontFamily: "var(--font-editorial)", textShadow: "0 2px 8px rgba(0,0,0,0.5)" }}>嘉明湖</div>
           <div style={{ fontSize: isMobile ? 10 : 15, color: "rgba(240,236,228,0.7)", marginTop: isMobile ? 3 : 6, textShadow: "0 1px 4px rgba(0,0,0,0.5)" }}>Jiaming Lake</div>
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "flex-end", gap: isMobile ? 10 : 32, marginTop: isMobile ? 8 : 22 }}>
             {HERO_STATS.map(({ icon, value, label }) => (
               <div key={label} style={{ display: "flex", alignItems: "center", gap: isMobile ? 4 : 8, textShadow: "0 1px 4px rgba(0,0,0,0.5)" }}>
                 {icon(isMobile ? 11 : 16)}
                 <div>
-                  <div style={{ fontSize: isMobile ? 10 : 16, color: "#f0ece4", fontFamily: "Georgia, serif" }}>{value}</div>
+                  <div style={{ fontSize: isMobile ? 10 : 16, color: "#f0ece4", fontFamily: "var(--font-editorial)" }}>{value}</div>
                   <div style={{ fontSize: isMobile ? 7 : 9.5, color: "rgba(240,236,228,0.6)", letterSpacing: "0.08em" }}>{label}</div>
                 </div>
               </div>
@@ -139,15 +139,15 @@ export default function JiamingLakePage() {
       {/* Overview + Route / Itinerary, with stats aligned to the top of Overview */}
       <div style={{ padding: isMobile ? "24px 0 24px" : "32px 0 32px", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 280px", gap: isMobile ? 20 : 40 }}>
         <div>
-          <div style={sectionLabel}>OVERVIEW</div>
-          <p style={{ fontSize: isMobile ? 14 : 15, color: "rgba(232,228,220,0.85)", lineHeight: 1.8, maxWidth: 680 }}>
+          <div className="text-label" style={sectionLabel}>OVERVIEW</div>
+          <p className="text-prose" style={{ color: "rgba(232,228,220,0.85)", maxWidth: 680 }}>
             嘉明湖，天使的眼淚，但我更喜歡月亮的鏡子這名字。
             <br /><br />
             何等運氣遇上日出大景，我坐在湖邊一待就是兩小時，看著湖面漸變的顏色，捨不得走。
           </p>
 
           <div style={{ marginTop: isMobile ? 24 : 32 }}>
-            <div style={sectionLabel}>ROUTE / ITINERARY</div>
+            <div className="text-label" style={sectionLabel}>ROUTE / ITINERARY</div>
             <div style={{ position: "relative", paddingLeft: 20 }}>
               <div style={{ position: "absolute", left: 3, top: 6, bottom: 6, width: 1, background: "rgba(196,168,130,0.25)" }} />
               {ROUTE.map(r => (
@@ -164,7 +164,7 @@ export default function JiamingLakePage() {
           {STATS.map(s => (
             <div key={s.label} style={{ minWidth: isMobile ? "40%" : "100%" }}>
               <div style={{ fontSize: 10, color: "#555", letterSpacing: "0.05em", marginBottom: 2 }}>{s.label}</div>
-              <div style={{ fontSize: isMobile ? 15 : 18, color: "#f0ece4", fontFamily: "Georgia, serif" }}>{s.value}</div>
+              <div style={{ fontSize: isMobile ? 15 : 18, color: "#f0ece4", fontFamily: "var(--font-editorial)" }}>{s.value}</div>
             </div>
           ))}
         </div>
@@ -172,7 +172,7 @@ export default function JiamingLakePage() {
 
       {/* Gallery */}
       <div style={{ padding: isMobile ? "0 0 32px" : "0 0 40px" }}>
-        <div style={sectionLabel}>GALLERY</div>
+        <div className="text-label" style={sectionLabel}>GALLERY</div>
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "repeat(2, 1fr)" : "repeat(3, 1fr)", gap: isMobile ? 8 : 10 }}>
           {GALLERY.map((p, i) => (
             <GalleryPhoto key={i} photo={p} isMobile={isMobile} isTouch={isTouch} />

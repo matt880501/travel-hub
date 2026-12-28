@@ -125,8 +125,8 @@ function GalleryImage({ img, index, onClick, isMobile, isTouch }: { img: typeof 
             transition={{ duration: 0.3 }}
             style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(0,0,0,0.72) 0%, transparent 55%)", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: isMobile ? "12px 10px" : "20px 16px" }}
           >
-            <div style={{ fontSize: isMobile ? 10 : 12, color: "rgba(255,255,255,0.9)", fontStyle: "italic", fontFamily: "Georgia, serif", lineHeight: 1.4 }}>{img.caption}</div>
-            <div style={{ fontSize: isMobile ? 8 : 9, color: "rgba(255,255,255,0.45)", letterSpacing: "0.12em", marginTop: 3 }}>{img.location}</div>
+            <div className="text-caption" style={{ color: "rgba(255,255,255,0.9)" }}>{img.caption}</div>
+            <div className="text-location" style={{ color: "rgba(255,255,255,0.45)", marginTop: 3 }}>{img.location}</div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -153,7 +153,7 @@ function TimelineItem({ item, index }: { item: Item; index: number }) {
           {item.mapUrl ? (
             <a href={item.mapUrl} target="_blank" rel="noopener noreferrer"
               onClick={e => e.stopPropagation()}
-              style={{ fontSize: 14, color: TEXT, textDecoration: "none", letterSpacing: "0.01em" }}
+              className="text-prose" style={{ color: TEXT, textDecoration: "none", letterSpacing: "0.01em" }}
               onMouseEnter={e => (e.currentTarget.style.color = ACCENT)}
               onMouseLeave={e => (e.currentTarget.style.color = TEXT)}
             >
@@ -161,7 +161,7 @@ function TimelineItem({ item, index }: { item: Item; index: number }) {
               <span style={{ fontSize: 10, color: MUTED, marginLeft: 4, opacity: 0.5 }}>↗</span>
             </a>
           ) : (
-            <span style={{ fontSize: 14, color: TEXT, letterSpacing: "0.01em" }}>{item.text}</span>
+            <span className="text-prose" style={{ color: TEXT, letterSpacing: "0.01em" }}>{item.text}</span>
           )}
         </div>
         {item.note && (
@@ -178,7 +178,7 @@ function TimelineItem({ item, index }: { item: Item; index: number }) {
             style={{ overflow: "hidden" }}
           >
             <div style={{ paddingLeft: 85, paddingBottom: 14, paddingTop: 4 }}>
-              <p style={{ fontSize: 12, color: MUTED, lineHeight: 1.8, margin: 0, fontStyle: "italic" }}>{item.note}</p>
+              <p className="text-note" style={{ color: MUTED, margin: 0 }}>{item.note}</p>
             </div>
           </motion.div>
         )}
@@ -223,7 +223,7 @@ export default function Bohol() {
   const col3 = [GALLERY[2], GALLERY[5], GALLERY[8], GALLERY[11]];
 
   return (
-    <div style={{ minHeight: "100vh", background: BG, fontFamily: "-apple-system, 'Helvetica Neue', sans-serif", color: TEXT }}>
+    <div style={{ minHeight: "100vh", background: BG, color: TEXT }}>
       {shareMsg && (
         <div style={{ position: "fixed", bottom: 24, left: "50%", transform: "translateX(-50%)", background: "rgba(20,20,20,0.92)", color: "#f0ece4", padding: "8px 16px", borderRadius: 20, fontSize: 12, zIndex: 999, border: "1px solid rgba(255,255,255,0.1)" }}>
           {shareMsg}
@@ -280,7 +280,7 @@ export default function Bohol() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.3 }}
-            style={{ fontSize: isMobile ? "clamp(34px, 10vw, 60px)" : "clamp(46px, 7vw, 90px)", fontWeight: 300, color: "#fff", lineHeight: 0.95, letterSpacing: "-0.02em", fontFamily: "Georgia, 'Times New Roman', serif", marginBottom: 20 }}
+            style={{ fontSize: isMobile ? "clamp(34px, 10vw, 60px)" : "clamp(46px, 7vw, 90px)", fontWeight: 300, color: "#fff", lineHeight: 0.95, letterSpacing: "-0.02em", fontFamily: "var(--font-editorial)", marginBottom: 20 }}
           >
             Bohol
           </motion.div>
@@ -327,7 +327,7 @@ export default function Bohol() {
           style={{ marginBottom: 96 }}
         >
           <div style={{ display: "flex", alignItems: "baseline", gap: 16, marginBottom: 48 }}>
-            <span style={{ fontSize: 10, color: ACCENT, letterSpacing: "0.25em" }}>ITINERARY</span>
+            <span className="text-label" style={{ color: ACCENT }}>ITINERARY</span>
             <div style={{ flex: 1, height: 0.5, background: "rgba(27,128,128,0.2)" }} />
           </div>
 
@@ -342,7 +342,7 @@ export default function Bohol() {
             >
               <div style={{ display: "flex", alignItems: "baseline", gap: 16, marginBottom: 4 }}>
                 <span style={{ fontSize: 10, color: ACCENT, letterSpacing: "0.2em" }}>{day.day}</span>
-                <span style={{ fontSize: 18, color: TEXT, fontFamily: "Georgia, serif", fontWeight: 300 }}>{day.date}</span>
+                <span style={{ fontSize: 18, color: TEXT, fontFamily: "var(--font-editorial)", fontWeight: 300 }}>{day.date}</span>
               </div>
               <div style={{ fontSize: 11, color: MUTED, letterSpacing: "0.1em", marginBottom: 16 }}>{day.location}</div>
               <div>
@@ -362,7 +362,7 @@ export default function Bohol() {
           style={{ marginBottom: 96 }}
         >
           <div style={{ display: "flex", alignItems: "baseline", gap: 16, marginBottom: 32 }}>
-            <span style={{ fontSize: 10, color: ACCENT, letterSpacing: "0.25em" }}>PHOTOGRAPHS</span>
+            <span className="text-label" style={{ color: ACCENT }}>PHOTOGRAPHS</span>
             <div style={{ flex: 1, height: 0.5, background: "rgba(27,128,128,0.2)" }} />
           </div>
           {isTouch && <p style={{ fontSize: 11, color: MUTED, fontStyle: "italic", margin: "0 0 20px", opacity: 0.7 }}>tap to view</p>}
@@ -384,7 +384,7 @@ export default function Bohol() {
           viewport={{ once: true }}
           style={{ borderTop: `0.5px solid rgba(28,44,44,0.15)`, paddingTop: 40 }}
         >
-          <div style={{ fontSize: 10, color: MUTED, letterSpacing: "0.2em", marginBottom: 24 }}>ABOUT THIS TRIP</div>
+          <div className="text-label" style={{ color: MUTED, marginBottom: 24 }}>ABOUT THIS TRIP</div>
           <div style={{ display: "grid", gridTemplateColumns: isMobile ? "repeat(2, 1fr)" : "repeat(4, 1fr)", gap: isMobile ? 24 : 32 }}>
             {[
               { icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>, label: "TEMPERATURE", value: "27°C — 32°C", sub: "Tropical warmth" },

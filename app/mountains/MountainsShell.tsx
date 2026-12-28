@@ -77,7 +77,7 @@ export default function MountainsShell({ children }: { children: React.ReactNode
   );
 
   return (
-    <div style={{ display: "flex", minHeight: "100vh", background: "#161616", fontFamily: "SF Pro Display, -apple-system, sans-serif", color: "#e8e4dc" }}>
+    <div style={{ display: "flex", minHeight: "100vh", background: "#161616", color: "#e8e4dc" }}>
 
       {/* Mobile top bar */}
       {isMobile && (

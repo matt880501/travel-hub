@@ -58,19 +58,19 @@ export default function DabajianshanPage() {
         <ShareButton />
       </header>
 
-      <div className={styles.introduction}>
+      <div className={`${styles.introduction} text-prose`}>
         <p>花了 10 小時攻頂，在山頂待了半小時，再用好幾年的時間來回憶。</p>
         <p>大霸正是這樣的山，遠比我想像中更孤傲更壯闊。</p>
       </div>
 
       <div className={styles.summary}>
         <section aria-labelledby="daba-route">
-          <h2 id="daba-route" className={styles.label}>Route / Itinerary</h2>
+          <h2 id="daba-route" className={`${styles.label} text-label`}>Route / Itinerary</h2>
           <ol className={styles.timeline}>
             {route.map((stops, index) => (
               <li key={index}>
                 <h3>Day {index + 1}</h3>
-                <ol className={styles.stops}>
+                <ol className={`${styles.stops} text-prose`}>
                   {stops.map((stop, stopIndex) => <li key={stopIndex}>{stop}</li>)}
                 </ol>
               </li>
@@ -79,7 +79,7 @@ export default function DabajianshanPage() {
         </section>
 
         <section className={styles.stats} aria-labelledby="daba-stats">
-          <h2 id="daba-stats" className={styles.label}>Trail Stats</h2>
+          <h2 id="daba-stats" className={`${styles.label} text-label`}>Trail Stats</h2>
           <dl>
             {stats.map(({ label, value, unit }) => (
               <div key={label}>
@@ -92,7 +92,7 @@ export default function DabajianshanPage() {
       </div>
 
       <section aria-labelledby="daba-gallery">
-        <h2 id="daba-gallery" className={styles.label}>Gallery</h2>
+        <h2 id="daba-gallery" className={`${styles.label} text-label`}>Gallery</h2>
         <PhotoGallery />
       </section>
     </article>

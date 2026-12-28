@@ -143,7 +143,7 @@ function TimelineItem({ item, index }: { item: Item; index: number }) {
           {item.mapUrl ? (
             <a href={item.mapUrl} target="_blank" rel="noopener noreferrer"
               onClick={e => e.stopPropagation()}
-              style={{ fontSize: 14, color: TEXT, textDecoration: "none", letterSpacing: "0.01em" }}
+              className="text-prose" style={{ color: TEXT, textDecoration: "none", letterSpacing: "0.01em" }}
               onMouseEnter={e => (e.currentTarget.style.color = ACCENT)}
               onMouseLeave={e => (e.currentTarget.style.color = TEXT)}
             >
@@ -151,7 +151,7 @@ function TimelineItem({ item, index }: { item: Item; index: number }) {
               <span style={{ fontSize: 10, color: MUTED, marginLeft: 4, opacity: 0.5 }}>↗</span>
             </a>
           ) : (
-            <span style={{ fontSize: 14, color: TEXT, letterSpacing: "0.01em" }}>{item.text}</span>
+            <span className="text-prose" style={{ color: TEXT, letterSpacing: "0.01em" }}>{item.text}</span>
           )}
         </div>
         {item.note && (
@@ -168,7 +168,7 @@ function TimelineItem({ item, index }: { item: Item; index: number }) {
             style={{ overflow: "hidden" }}
           >
             <div style={{ paddingLeft: 85, paddingBottom: 14, paddingTop: 4 }}>
-              <p style={{ fontSize: 12, color: MUTED, lineHeight: 1.8, margin: 0, fontStyle: "italic" }}>{item.note}</p>
+              <p className="text-note" style={{ color: MUTED, margin: 0 }}>{item.note}</p>
             </div>
           </motion.div>
         )}
@@ -192,7 +192,7 @@ function ExtraItem({ e }: { e: typeof EXTRAS[0] }) {
           </a>
         ) : e.text}
       </div>
-      <p style={{ fontSize: 12, color: MUTED, lineHeight: 1.8, margin: "8px 0 0", fontStyle: "italic", whiteSpace: "pre-line" }}>{e.note}</p>
+      <p className="text-note" style={{ color: MUTED, margin: "8px 0 0", whiteSpace: "pre-line" }}>{e.note}</p>
     </div>
   );
 }
@@ -231,7 +231,7 @@ function GalleryRow({ photos, rowIndex, onOpen, isMobile, isTouch, tall }: { pho
                 transition={{ duration: 0.25 }}
                 style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%)", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "14px 12px" }}
               >
-                <div style={{ fontSize: isMobile ? 10 : 11, color: "rgba(255,255,255,0.9)", fontStyle: "italic", fontFamily: "Georgia, serif" }}>{photo.caption}</div>
+                <div className="text-caption" style={{ color: "rgba(255,255,255,0.9)" }}>{photo.caption}</div>
               </motion.div>
             )}
           </AnimatePresence>
@@ -262,7 +262,7 @@ function Countdown({ targetDate }: { targetDate: Date }) {
     <div style={{ display: "flex", gap: 20, alignItems: "flex-end" }}>
       {([["days", time.days], ["hrs", time.hrs], ["min", time.min]] as [string, number][]).map(([label, val]) => (
         <div key={label} style={{ textAlign: "center" }}>
-          <div style={{ fontSize: 40, fontWeight: 300, color: "#fff", lineHeight: 1, fontFamily: "Georgia, serif" }}>
+          <div style={{ fontSize: 40, fontWeight: 300, color: "#fff", lineHeight: 1, fontFamily: "var(--font-editorial)" }}>
             {String(val).padStart(2, "0")}
           </div>
           <div style={{ fontSize: 9, color: "rgba(255,255,255,0.4)", letterSpacing: "0.15em", marginTop: 4 }}>{label.toUpperCase()}</div>
@@ -309,7 +309,7 @@ export default function SingaporeBintan() {
   }
 
   return (
-    <div style={{ minHeight: "100vh", background: BG, fontFamily: "-apple-system, 'Helvetica Neue', sans-serif", color: TEXT }}>
+    <div style={{ minHeight: "100vh", background: BG, color: TEXT }}>
       {shareMsg && (
         <div style={{ position: "fixed", bottom: 24, left: "50%", transform: "translateX(-50%)", background: "rgba(20,20,20,0.92)", color: "#f0ece4", padding: "8px 16px", borderRadius: 20, fontSize: 12, zIndex: 999, border: "1px solid rgba(255,255,255,0.1)" }}>
           {shareMsg}
@@ -375,7 +375,7 @@ export default function SingaporeBintan() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.3 }}
-              style={{ fontSize: isMobile ? "clamp(28px, 9vw, 52px)" : "clamp(38px, 6.5vw, 76px)", fontWeight: 300, color: "#fff", lineHeight: 0.95, letterSpacing: "-0.02em", fontFamily: "Georgia, 'Times New Roman', serif", marginBottom: 20 }}
+              style={{ fontSize: isMobile ? "clamp(28px, 9vw, 52px)" : "clamp(38px, 6.5vw, 76px)", fontWeight: 300, color: "#fff", lineHeight: 0.95, letterSpacing: "-0.02em", fontFamily: "var(--font-editorial)", marginBottom: 20 }}
             >
               Singapore<br />&amp; Bintan
             </motion.div>
@@ -427,7 +427,7 @@ export default function SingaporeBintan() {
           style={{ marginBottom: 96 }}
         >
           <div style={{ display: "flex", alignItems: "baseline", gap: 16, marginBottom: 48 }}>
-            <span style={{ fontSize: 10, color: ACCENT, letterSpacing: "0.25em" }}>ITINERARY</span>
+            <span className="text-label" style={{ color: ACCENT }}>ITINERARY</span>
             <div style={{ flex: 1, height: 0.5, background: `rgba(61,122,122,0.2)` }} />
           </div>
 
@@ -442,7 +442,7 @@ export default function SingaporeBintan() {
             >
               <div style={{ display: "flex", alignItems: "baseline", gap: 16, marginBottom: 4 }}>
                 <span style={{ fontSize: 10, color: ACCENT, letterSpacing: "0.2em" }}>{day.day}</span>
-                <span style={{ fontSize: 18, color: TEXT, fontFamily: "Georgia, serif", fontWeight: 300 }}>{day.date}</span>
+                <span style={{ fontSize: 18, color: TEXT, fontFamily: "var(--font-editorial)", fontWeight: 300 }}>{day.date}</span>
               </div>
               <div style={{ fontSize: 11, color: MUTED, letterSpacing: "0.1em", marginBottom: 16 }}>{day.location}</div>
               <div>
@@ -462,7 +462,7 @@ export default function SingaporeBintan() {
           style={{ marginBottom: 96 }}
         >
           <div style={{ display: "flex", alignItems: "baseline", gap: 16, marginBottom: 32 }}>
-            <span style={{ fontSize: 10, color: ACCENT, letterSpacing: "0.25em" }}>TRAVEL INFO</span>
+            <span className="text-label" style={{ color: ACCENT }}>TRAVEL INFO</span>
             <div style={{ flex: 1, height: 0.5, background: `rgba(61,122,122,0.2)` }} />
           </div>
           {EXTRAS.map((e, i) => <ExtraItem key={i} e={e} />)}
@@ -477,7 +477,7 @@ export default function SingaporeBintan() {
             style={{ marginBottom: 96 }}
           >
             <div style={{ display: "flex", alignItems: "baseline", gap: 16, marginBottom: isMobile ? 12 : 32 }}>
-              <span style={{ fontSize: 10, color: ACCENT, letterSpacing: "0.25em" }}>PHOTOGRAPHS</span>
+              <span className="text-label" style={{ color: ACCENT }}>PHOTOGRAPHS</span>
               <div style={{ flex: 1, height: 0.5, background: `rgba(61,122,122,0.2)` }} />
             </div>
             {isTouch && (
@@ -496,7 +496,7 @@ export default function SingaporeBintan() {
           viewport={{ once: true }}
           style={{ borderTop: `0.5px solid rgba(30,42,42,0.15)`, paddingTop: 40 }}
         >
-          <div style={{ fontSize: 10, color: "#7a9090", letterSpacing: "0.2em", marginBottom: 24 }}>ABOUT THIS TRIP</div>
+          <div className="text-label" style={{ color: "#7a9090", marginBottom: 24 }}>ABOUT THIS TRIP</div>
           <div style={{ display: "grid", gridTemplateColumns: isMobile ? "repeat(2, 1fr)" : "repeat(4, 1fr)", gap: isMobile ? 24 : 32 }}>
             {[
               { icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>, label: "TEMPERATURE", value: "28°C — 33°C", sub: "Hot and humid" },

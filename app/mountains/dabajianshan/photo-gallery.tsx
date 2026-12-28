@@ -34,8 +34,8 @@ export default function PhotoGallery() {
             ) : image}
             {hasText && (
               <figcaption className={styles.overlay}>
-                {caption && <span className={styles.caption}>{caption}</span>}
-                {location && <span className={styles.location}>{location}</span>}
+                {caption && <span className={`${styles.caption} text-caption`}>{caption}</span>}
+                {location && <span className={`${styles.location} text-location`}>{location}</span>}
               </figcaption>
             )}
           </figure>
