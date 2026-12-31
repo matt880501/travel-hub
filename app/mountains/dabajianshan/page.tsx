@@ -21,15 +21,18 @@ const route = [
   ["九九山莊", "3050 高地", "中霸山屋", "中霸坪", "大霸尖山", "小霸尖山", "大霸尖山", "伊澤山", "加利山", "登山口", "大鹿林道"],
 ];
 
+const distance = { label: "Total Distance", value: "60.7", unit: "km" };
+const duration = "2 Days";
+
 const stats = [
-  { label: "Total Distance", value: "60.7", unit: "km" },
+  distance,
   { label: "Elevation Gain", value: "2,688", unit: "m" },
   { label: "Moving Time", value: "約 17", unit: "hr" },
 ];
 
 const heroStats = [
   { label: "Elevation", value: "3,492 m", path: "M3 20L9 8l4 6 3-4 5 10H3z" },
-  { label: "Duration", value: "2 Days", path: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 3" },
+  { label: "Duration", value: duration, path: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 3" },
   { label: "Date", value: <time dateTime="2026-12">2026.12</time>, path: "M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8 2v4m8-4v4M3 9h18" },
 ];
 
@@ -55,7 +58,7 @@ export default function DabajianshanPage() {
             ))}
           </dl>
         </div>
-        <ShareButton />
+        <ShareButton duration={duration} distance={`${distance.value} ${distance.unit}`} />
       </header>
 
       <div className={`${styles.introduction} text-prose`}>

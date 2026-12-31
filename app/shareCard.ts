@@ -37,6 +37,52 @@ function roundRectPath(ctx: CanvasRenderingContext2D, x: number, y: number, w: n
   ctx.closePath();
 }
 
+function drawBlurredBackdrop(ctx: CanvasRenderingContext2D, photo: HTMLImageElement) {
+  const { width, height } = ctx.canvas;
+  // Blur a small copy first. Canvas filter support varies between browsers.
+  const preview = document.createElement("canvas");
+  preview.width = 54;
+  preview.height = 96;
+  const previewContext = preview.getContext("2d");
+  if (!previewContext) return;
+  const scale = Math.max(preview.width / photo.width, preview.height / photo.height);
+  const w = photo.width * scale, h = photo.height * scale;
+  previewContext.drawImage(photo, (preview.width - w) / 2, (preview.height - h) / 2, w, h);
+
+  const image = previewContext.getImageData(0, 0, preview.width, preview.height);
+  const { data } = image;
+  const buffer = new Uint8ClampedArray(data.length);
+  const radius = 6;
+  // Two passes, one along each axis, give a consistent soft background.
+  for (const horizontal of [true, false]) {
+    const source = horizontal ? data : buffer;
+    const target = horizontal ? buffer : data;
+    const stride = horizontal ? 4 : preview.width * 4;
+    for (let y = 0; y < preview.height; y++) {
+      for (let x = 0; x < preview.width; x++) {
+        const position = horizontal ? x : y;
+        const end = (horizontal ? preview.width : preview.height) - 1;
+        const index = (y * preview.width + x) * 4;
+        for (let channel = 0; channel < 3; channel++) {
+          let sum = 0;
+          for (let step = -radius; step <= radius; step++) {
+            const offset = Math.max(0, Math.min(end, position + step)) - position;
+            sum += source[index + channel + offset * stride];
+          }
+          target[index + channel] = sum / (2 * radius + 1);
+        }
+      }
+    }
+  }
+  previewContext.putImageData(image, 0, 0);
+  ctx.save();
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(preview, 0, 0, width, height);
+  ctx.fillStyle = "rgba(0,0,0,0.46)";
+  ctx.fillRect(0, 0, width, height);
+  ctx.restore();
+}
+
 export async function buildPhotoGridShareCard(
   photoUrls: string[],
   opts: { kicker?: string; title: string; subtitle?: string; cols?: number; rows?: number; backdropUrl?: string; backdropColor?: string; footerTop?: string; footerBottom?: string; titleMaxSize?: number; titleMinSize?: number }
@@ -67,15 +113,7 @@ export async function buildPhotoGridShareCard(
     ctx.fillStyle = opts.backdropColor;
     ctx.fillRect(0, 0, W, H);
   } else if (bg) {
-    // Blurred backdrop — the page's hero photo when given, otherwise one of the grid photos.
-    ctx.save();
-    ctx.filter = "blur(70px) brightness(0.55)";
-    const bgScale = Math.max(W / bg.width, H / bg.height) * 1.2;
-    const bgW = bg.width * bgScale, bgH = bg.height * bgScale;
-    ctx.drawImage(bg, (W - bgW) / 2, (H - bgH) / 2, bgW, bgH);
-    ctx.restore();
-    ctx.fillStyle = "rgba(0,0,0,0.2)";
-    ctx.fillRect(0, 0, W, H);
+    drawBlurredBackdrop(ctx, bg);
   }
 
   // White card

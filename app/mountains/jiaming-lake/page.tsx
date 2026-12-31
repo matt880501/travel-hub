@@ -19,8 +19,11 @@ const ROUTE = [
   { day: "DAY 2", text: "山屋出發 → 三叉山 → 嘉明湖叉路 → 嘉明湖 → 避難山屋 → 向陽山屋 → 登山口" },
 ];
 
+const DISTANCE = "31.42 km";
+const DURATION = "2 Days";
+
 const STATS = [
-  { label: "Total Distance", value: "31.42 km" },
+  { label: "Total Distance", value: DISTANCE },
   { label: "Total Elevation Gain", value: "2,162 m" },
   { label: "Highest Point", value: "3,603 m" },
   { label: "Moving Time", value: "10–12 hr" },
@@ -28,7 +31,7 @@ const STATS = [
 
 const HERO_STATS = [
   { icon: (s: number) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="#c4a882" strokeWidth={1.5}><path d="M3 20L9 8l4 6 3-4 5 10H3z" /></svg>, value: "3,603 m", label: "Elevation" },
-  { icon: (s: number) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="#c4a882" strokeWidth={1.5}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></svg>, value: "2 Days", label: "Duration" },
+  { icon: (s: number) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="#c4a882" strokeWidth={1.5}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></svg>, value: DURATION, label: "Duration" },
   { icon: (s: number) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="#c4a882" strokeWidth={1.5}><rect x="3" y="4" width="18" height="17" rx="2" /><path d="M16 2v4M8 2v4M3 9h18" /></svg>, value: "2023.6", label: "Date" },
 ];
 
@@ -77,7 +80,17 @@ export default function JiamingLakePage() {
 
   async function handleShare() {
     const photos = [HERO_IMG, ...GALLERY.map(g => g.url)];
-    const blob = await buildPhotoGridShareCard(photos, { kicker: "MOUNTAIN ARCHIVE", title: "嘉明湖、向陽山、三叉山", titleMaxSize: 34, titleMinSize: 18, cols: 2, rows: 3, backdropUrl: HERO_IMG });
+    const blob = await buildPhotoGridShareCard(photos, {
+      kicker: "MOUNTAIN ARCHIVE",
+      title: "嘉明湖、向陽山、三叉山",
+      titleMaxSize: 34,
+      titleMinSize: 18,
+      cols: 2,
+      rows: 3,
+      backdropUrl: HERO_IMG,
+      footerTop: DURATION,
+      footerBottom: DISTANCE,
+    });
     await shareOrCopyLink({
       title: "嘉明湖 — Matt's Mountain Archive",
       text: "2023.6 — 向陽山、三叉山、嘉明湖",
