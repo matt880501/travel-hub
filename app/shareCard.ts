@@ -145,6 +145,7 @@ export async function buildPhotoGridShareCard(
   });
 
   const footerBaseline = gridY + gridH + footerH - 40;
+  const footerTopBaseline = footerBaseline - 32;
   const rightEdge = gridX + gridW;
 
   const title = opts.subtitle ? `${opts.title} · ${opts.subtitle}` : opts.title;
@@ -167,7 +168,7 @@ export async function buildPhotoGridShareCard(
     ctx.textAlign = "right";
     ctx.fillStyle = "#9a9490";
     ctx.font = "600 18px -apple-system, sans-serif";
-    ctx.fillText(opts.footerTop, rightEdge, kickerBaseline);
+    ctx.fillText(opts.footerTop, rightEdge, footerTopBaseline);
   }
 
   if (opts.footerBottom) {

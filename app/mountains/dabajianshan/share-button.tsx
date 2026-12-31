@@ -5,7 +5,7 @@ import { buildPhotoGridShareCard, shareOrCopyLink } from "../../shareCard";
 import { GALLERY, HERO } from "./photos";
 import styles from "./page.module.css";
 
-export default function ShareButton({ duration, distance }: { duration: string; distance: string }) {
+export default function ShareButton({ duration }: { duration: string }) {
   const [sharing, setSharing] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -19,8 +19,8 @@ export default function ShareButton({ duration, distance }: { duration: string; 
         kicker: "MOUNTAIN ARCHIVE",
         title: "大霸尖山",
         backdropUrl: HERO.url,
-        footerTop: duration,
-        footerBottom: distance,
+        footerTop: "Winter 2026",
+        footerBottom: duration,
         cols: 2,
         rows: 3,
       });

@@ -58,7 +58,7 @@ export default function DabajianshanPage() {
             ))}
           </dl>
         </div>
-        <ShareButton duration={duration} distance={`${distance.value} ${distance.unit}`} />
+        <ShareButton duration={duration} />
       </header>
 
       <div className={`${styles.introduction} text-prose`}>
