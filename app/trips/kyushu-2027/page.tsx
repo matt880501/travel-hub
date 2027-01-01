@@ -12,6 +12,27 @@ const BG = "#f0efe8";
 const TEXT = "#2b2e26";
 const MUTED = "#9c9c85";
 
+const TRAVEL_INFO = [
+  {
+    title: "住宿",
+    note: "南阿蘇｜ORIGAMI MINAMIASO（官網）\n由布院｜月洸樹（Booking.com，一泊二食）\n福岡｜皇家花園 CANVAS 酒店 福岡中洲（Agoda）",
+  },
+  {
+    title: "租車",
+    note: "TOYOTA Rent a Car（Alphard 或同級車）\n確認雪胎，記得帶國內駕照正本、日文譯本、護照",
+  },
+  {
+    title: "高千穗峽划船",
+    note: "1/21（四）台灣時間 08:00 開搶",
+  },
+];
+
+const TRAVEL_LINKS = [
+  { label: "高千穗峽划船預約與營運日曆", url: "https://takachiho-kanko.info/boat/detail.php?month=02&year=2027" },
+  { label: "大分縣九重一帶冬季路況", url: "https://www.pref.oita.jp/soshiki/17009/seppyou.html" },
+  { label: "阿蘇中岳火口管制資訊", url: "https://www.aso-volcano.jp/index.html" },
+];
+
 const ITINERARY: Day[] = [
   {
     day: "DAY 1", date: "Feb 3, Wed", location: "熊本 → 阿蘇",
@@ -388,6 +409,36 @@ export default function Kyushu() {
             </motion.div>
           ))}
         </motion.div>
+
+        <motion.section
+          aria-labelledby="travel-info"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          style={{ marginBottom: 96 }}
+        >
+          <div style={{ display: "flex", alignItems: "baseline", gap: 16, marginBottom: 32 }}>
+            <h2 id="travel-info" className="text-label" style={{ color: ACCENT, margin: 0 }}>TRAVEL INFO</h2>
+            <div style={{ flex: 1, height: 0.5, background: "rgba(138,144,118,0.2)" }} />
+          </div>
+          {TRAVEL_INFO.map(({ title, note }) => (
+            <div key={title} style={{ padding: "14px 0", borderBottom: "0.5px solid rgba(43,46,38,0.1)" }}>
+              <div style={{ fontSize: 14, color: TEXT }}>{title}</div>
+              <p className="text-note" style={{ color: "#656955", margin: "8px 0 0", whiteSpace: "pre-line" }}>{note}</p>
+            </div>
+          ))}
+          <div style={{ padding: "14px 0", borderBottom: "0.5px solid rgba(43,46,38,0.1)" }}>
+            <div style={{ fontSize: 14, color: TEXT }}>常用連結</div>
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 6, marginTop: 8 }}>
+              {TRAVEL_LINKS.map(({ label, url }) => (
+                <a key={url} href={url} target="_blank" rel="noopener noreferrer"
+                  style={{ fontSize: 12, lineHeight: 2, color: "#656955", textDecoration: "none" }}>
+                  {label}<span aria-hidden="true" style={{ fontSize: 10, marginLeft: 4 }}>↗</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </motion.section>
 
         {/* Metadata footer */}
         <motion.div
