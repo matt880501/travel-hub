@@ -18,7 +18,11 @@ const ITINERARY: Day[] = [
     items: [
       { time: "07:30", text: "Depart Taipei — JX846", cat: "flight" },
       { time: "10:35", text: "Arrive Kumamoto — KMJ", cat: "flight" },
-      { time: "11:00", text: "熊本機場取車", mapUrl: "https://www.google.com/maps/search/Kumamoto+Airport", cat: "transit" },
+      {
+        time: "11:00", text: "取車 · TOYOTA 熊本機場店", cat: "transit",
+        note: "Alphard 或同級車，含雪胎\nTEL 096-232-0100\n〒861-2204 熊本県上益城郡益城町大字小谷字堂面1751番",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=トヨタレンタカー+熊本空港店+熊本県上益城郡益城町小谷1751",
+      },
       { time: "12:00", text: "熊本城", mapUrl: "https://www.google.com/maps/search/Kumamoto+Castle", cat: "sight" },
       { time: "13:30", text: "熊本午餐", cat: "food" },
       { time: "15:00", text: "前往阿蘇", mapUrl: "https://www.google.com/maps/search/阿蘇", cat: "transit" },
@@ -34,7 +38,12 @@ const ITINERARY: Day[] = [
       { time: "11:30", text: "真名井瀑布", mapUrl: "https://www.google.com/maps/search/真名井の滝", cat: "sight" },
       { time: "13:00", text: "高千穗神社", mapUrl: "https://www.google.com/maps/search/高千穗神社", cat: "sight" },
       { time: "14:00", text: "高千穗峽划船", mapUrl: "https://www.google.com/maps/search/高千穗峽+貸しボート", cat: "sight" },
-      { time: "16:00", text: "返回阿蘇", cat: "transit" },
+      { time: "15:00", text: "返回南阿蘇", cat: "transit" },
+      {
+        time: "16:15", text: "Frein 高森店 · 超市採購", cat: "shop",
+        mapUrl: "https://www.google.com/maps/place/Frein/@32.8284737,131.0825824,12.37z/data=!4m10!3m9!1s0x3540d766d41ab7b9:0x5332e966bff16185!5m3!1s2027-01-09!4m1!1i2!8m2!3d32.8259055!4d131.125199!16s%2Fg%2F1tdlf1hm",
+      },
+      { time: "18:00", text: "自煮晚餐", cat: "food" },
     ]
   },
   {
@@ -45,33 +54,52 @@ const ITINERARY: Day[] = [
       { time: "12:00", text: "大觀峰", mapUrl: "https://www.google.com/maps/search/大觀峰", cat: "sight" },
       { time: "13:30", text: "Milk Road", mapUrl: "https://www.google.com/maps/search/ミルクロード+阿蘇", cat: "sight" },
       { time: "14:30", text: "阿蘇赤牛 午餐", cat: "food" },
-      { time: "18:00", text: "晚上回住宿休息，泡湯", cat: "onsen" },
+      {
+        time: "16:30", text: "mont-bell 南阿蘇店", cat: "shop",
+        note: "營業時間 09:00–18:00\n道の駅「あそ望の郷くぎの」內",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=モンベル+南阿蘇店+熊本県阿蘇郡南阿蘇村久石2784",
+      },
+      { time: "18:00", text: "自煮晚餐", cat: "food" },
     ]
   },
   {
-    day: "DAY 4", date: "Feb 6, Sat", location: "阿蘇 → 黑川溫泉",
+    day: "DAY 4", date: "Feb 6, Sat", location: "阿蘇 → 黑川溫泉 → 由布院",
     items: [
-      { time: "09:30", text: "上午阿蘇最後景點／睡晚一點", cat: "sight" },
-      { time: "11:30", text: "前往黑川溫泉", mapUrl: "https://www.google.com/maps/search/黑川溫泉", cat: "transit" },
-      { time: "13:00", text: "湯巡り", cat: "onsen" },
-      { time: "15:00", text: "黑川溫泉街散步", mapUrl: "https://www.google.com/maps/search/黑川溫泉街", cat: "sight" },
+      { time: "08:30", text: "前往黑川溫泉", mapUrl: "https://www.google.com/maps/search/黑川溫泉", cat: "transit" },
+      { time: "10:00", text: "湯巡り", cat: "onsen" },
+      { time: "11:30", text: "黑川溫泉街散步", mapUrl: "https://www.google.com/maps/search/黑川溫泉街", cat: "sight" },
+      {
+        time: "13:00", text: "黑川溫泉 → 由布院", cat: "transit",
+        mapUrl: "https://www.google.com/maps/dir/?api=1&destination=月洸樹+由布院+大分県由布市湯布院町川上2106-8&travelmode=driving",
+      },
+      {
+        time: "15:00", text: "Check-in · 月洸樹 由布院", cat: "stay",
+        note: "Gekkoju Yufuin · 一泊二食（含晚餐、早餐）\n15:00 起入住，隔日 11:00 前退房\n大分県由布市湯布院町川上2106-8",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=月洸樹+由布院+大分県由布市湯布院町川上2106-8",
+      },
       { time: "18:00", text: "溫泉旅館晚餐", cat: "food" },
       { time: "20:00", text: "泡湯", cat: "onsen" },
-      { time: "—", text: "Check-in · 黑川溫泉旅館", note: "住宿尚未預訂", cat: "stay" },
     ]
   },
   {
-    day: "DAY 5", date: "Feb 7, Sun", location: "黑川 → 由布院 → 福岡",
+    day: "DAY 5", date: "Feb 7, Sun", location: "由布院 → 福岡",
     items: [
       { time: "08:00", text: "早餐＋早上泡湯", cat: "onsen" },
-      { time: "10:00", text: "黑川 → 由布院", mapUrl: "https://www.google.com/maps/search/由布院", cat: "transit" },
       { time: "11:30", text: "湯之坪街道", mapUrl: "https://www.google.com/maps/search/湯の坪街道", cat: "shop" },
       { time: "12:30", text: "Floral Village", mapUrl: "https://www.google.com/maps/search/由布院+フローラルビレッジ", cat: "sight" },
       { time: "13:30", text: "金鱗湖", mapUrl: "https://www.google.com/maps/search/金鱗湖", cat: "sight" },
       { time: "14:00", text: "由布院午餐", cat: "food" },
-      { time: "15:30", text: "由布院還車", cat: "transit" },
-      { time: "16:00", text: "「由布院之森」→ 博多", mapUrl: "https://www.google.com/maps/search/由布院駅", cat: "transit" },
-      { time: "18:00", text: "Check-in · 福岡住宿", note: "住宿尚未預訂", cat: "stay" },
+      { time: "—", text: "由布院 → 福岡（自駕）", mapUrl: "https://www.google.com/maps/dir/?api=1&destination=トヨタレンタカー+博多駅前店+福岡市博多区博多駅東1-12-8&travelmode=driving", cat: "transit" },
+      {
+        time: "18:30", text: "還車 · TOYOTA 博多站前店", cat: "transit",
+        note: "〒812-0013 福岡県福岡市博多区博多駅東1-12-8\nトヨタレンタリース博多駅前ビル内",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=トヨタレンタカー+博多駅前店+福岡市博多区博多駅東1-12-8",
+      },
+      {
+        time: "—", text: "Check-in · 皇家花園 CANVAS 酒店 福岡中洲", cat: "stay",
+        note: "〒810-0801 福岡市博多区中洲5-6-20\n中洲川端站 3 號出口步行約 2 分鐘",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=ザ+ロイヤルパーク+キャンバス+福岡中洲+福岡市博多区中洲5-6-20",
+      },
     ]
   },
   {
@@ -163,7 +191,7 @@ function TimelineItem({ item, index }: { item: Item; index: number }) {
             style={{ overflow: "hidden" }}
           >
             <div style={{ paddingLeft: 85, paddingBottom: 14, paddingTop: 4 }}>
-              <p className="text-note" style={{ color: MUTED, margin: 0 }}>{item.note}</p>
+              <p className="text-note" style={{ color: MUTED, margin: 0, whiteSpace: "pre-line" }}>{item.note}</p>
             </div>
           </motion.div>
         )}
