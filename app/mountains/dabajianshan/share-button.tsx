@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { buildPhotoGridShareCard, shareOrCopyLink } from "../../shareCard";
 import { GALLERY, HERO } from "./photos";
-import styles from "./page.module.css";
+import styles from "../MountainDetail.module.css";
 
 export default function ShareButton({ duration }: { duration: string }) {
   const [sharing, setSharing] = useState(false);

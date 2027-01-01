@@ -1,18 +1,19 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { GALLERY } from "./photos";
-import styles from "./page.module.css";
+import styles from "./MountainDetail.module.css";
 
-export default function PhotoGallery() {
+export type MountainPhoto = { url: string; caption: string; location?: string };
+
+export default function MountainGallery({ photos, title }: { photos: MountainPhoto[]; title: string }) {
   const [active, setActive] = useState<string | null>(null);
   const pointer = useRef("");
 
   return (
     <div className={styles.gallery}>
-      {GALLERY.map(({ url, caption, location }) => {
+      {photos.map(({ url, caption, location }) => {
         const hasText = Boolean(caption || location);
-        const image = <img src={url} alt={caption || location || "大霸尖山行程照片"} loading="lazy" decoding="async" />;
+        const image = <img src={url} alt={caption || location || `${title}行程照片`} loading="lazy" decoding="async" />;
 
         return (
           <figure key={url} data-active={active === url}>
