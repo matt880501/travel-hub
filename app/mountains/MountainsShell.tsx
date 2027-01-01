@@ -1,4 +1,5 @@
 "use client";
+import ArchiveBrand from "../ArchiveBrand";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { BY_YEAR } from "./data";
@@ -88,10 +89,7 @@ export default function MountainsShell({ children }: { children: React.ReactNode
               <span style={{ display: "block", width: 14, height: 1.5, background: "#888", borderRadius: 1 }} />
               <span style={{ display: "block", width: 18, height: 1.5, background: "#888", borderRadius: 1 }} />
             </button>
-            <div>
-              <div style={{ fontSize: 15, fontWeight: 600, color: "#f0ece4" }}>MATT</div>
-              <div style={{ fontSize: 9, color: "#c4a882", letterSpacing: "0.18em" }}>MOUNTAINS</div>
-            </div>
+            <ArchiveBrand compact label="MOUNTAINS" />
           </div>
         </div>
       )}
@@ -102,10 +100,7 @@ export default function MountainsShell({ children }: { children: React.ReactNode
           {showDrawer && <div onClick={() => setShowDrawer(false)} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.6)", zIndex: 250, backdropFilter: "blur(2px)" }} />}
           <div style={{ position: "fixed", top: 0, left: 0, bottom: 0, width: 260, zIndex: 300, background: "#161616", borderRight: "1px solid rgba(255,255,255,0.06)", transform: showDrawer ? "translateX(0)" : "translateX(-100%)", transition: "transform 0.3s cubic-bezier(0.4,0,0.2,1)", display: "flex", flexDirection: "column" }}>
             <div style={{ padding: "20px 20px 12px", display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid rgba(255,255,255,0.05)", flexShrink: 0 }}>
-              <div>
-                <div style={{ fontSize: 15, fontWeight: 600, color: "#f0ece4" }}>MATT</div>
-                <div style={{ fontSize: 9, color: "#c4a882", letterSpacing: "0.18em" }}>ARCHIVE</div>
-              </div>
+              <ArchiveBrand compact />
               <button onClick={() => setShowDrawer(false)} style={{ background: "none", border: "none", cursor: "pointer", color: "#555", fontSize: 20, lineHeight: 1, padding: 4 }}>×</button>
             </div>
             <div style={{ flex: 1, overflow: "hidden" }}>
@@ -119,8 +114,7 @@ export default function MountainsShell({ children }: { children: React.ReactNode
       <div style={{ width: 248, flexShrink: 0, background: "#161616", borderRight: "1px solid rgba(255,255,255,0.06)", display: isMobile ? "none" : "flex", flexDirection: "column", height: "100vh", position: "sticky", top: 0 }}>
         <div style={{ padding: "28px 20px 20px", flexShrink: 0 }}>
           <a href="/" style={{ textDecoration: "none" }}>
-            <div style={{ fontSize: 22, fontWeight: 600, letterSpacing: "0.02em", color: "#f0ece4" }}>MATT</div>
-            <div style={{ fontSize: 11, color: "#c4a882", letterSpacing: "0.18em", marginTop: 2 }}>ARCHIVE</div>
+            <ArchiveBrand />
           </a>
         </div>
         <div style={{ flex: 1, overflow: "hidden" }}>

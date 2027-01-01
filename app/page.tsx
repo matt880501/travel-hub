@@ -1,4 +1,5 @@
 "use client";
+import ArchiveBrand from "./ArchiveBrand";
 import { useState, useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 const AmMap = dynamic(() => import("./AmMap"), { ssr: false });
@@ -262,10 +263,7 @@ export default function Home() {
               <span style={{ display: "block", width: 14, height: 1.5, background: "#888", borderRadius: 1 }} />
               <span style={{ display: "block", width: 18, height: 1.5, background: "#888", borderRadius: 1 }} />
             </button>
-            <div>
-              <div style={{ fontSize: 15, fontWeight: 600, color: "#f0ece4", letterSpacing: "0.02em" }}>MATT</div>
-              <div style={{ fontSize: 9, color: "#c4a882", letterSpacing: "0.18em" }}>ARCHIVE</div>
-            </div>
+            <ArchiveBrand compact />
           </div>
           <div style={{ display: "flex", gap: 8 }}>
             <button onClick={() => setShowMemories(true)} style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, padding: "6px 12px", cursor: "pointer", color: "#888", fontSize: 11 }}>Photos</button>
@@ -282,10 +280,7 @@ export default function Home() {
           )}
           <div style={{ position: "fixed", top: 0, left: 0, bottom: 0, width: 260, zIndex: 300, background: "#161616", borderRight: "1px solid rgba(255,255,255,0.06)", display: "flex", flexDirection: "column", transform: showTrips ? "translateX(0)" : "translateX(-100%)", transition: "transform 0.3s cubic-bezier(0.4,0,0.2,1)", overflowY: "auto" }}>
             <div style={{ padding: "20px 20px 12px", display: "flex", alignItems: "center", justifyContent: "space-between", borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
-              <div>
-                <div style={{ fontSize: 15, fontWeight: 600, color: "#f0ece4" }}>MATT</div>
-                <div style={{ fontSize: 9, color: "#c4a882", letterSpacing: "0.18em" }}>ARCHIVE</div>
-              </div>
+              <ArchiveBrand compact />
               <button onClick={() => setShowTrips(false)} style={{ background: "none", border: "none", cursor: "pointer", color: "#555", fontSize: 20, lineHeight: 1, padding: 4 }}>×</button>
             </div>
             <div style={{ padding: "10px 8px", borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
@@ -433,8 +428,7 @@ export default function Home() {
       {/* ── SIDEBAR ── */}
       <div style={{ width: 248, flexShrink: 0, background: "#161616", borderRight: "1px solid rgba(255,255,255,0.06)", display: isMobile ? "none" : "flex", flexDirection: "column", height: "100vh", position: "sticky", top: 0 }}>
         <div style={{ padding: "28px 20px 16px" }}>
-          <div style={{ fontSize: 22, fontWeight: 600, letterSpacing: "0.02em", color: "#f0ece4" }}>MATT</div>
-          <div style={{ fontSize: 11, color: "#c4a882", letterSpacing: "0.18em", marginTop: 2 }}>ARCHIVE</div>
+          <ArchiveBrand />
         </div>
 
         <div style={{ padding: "0 8px 10px", borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
